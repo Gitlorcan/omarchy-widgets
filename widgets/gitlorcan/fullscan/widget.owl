@@ -1,4 +1,4 @@
-widget "full-scan" {
+widget "Fullscan" {
   size: 6x4
   minSize: 4x3
   padding: 0
@@ -79,7 +79,7 @@ widget "full-scan" {
         s, u, dp = feed
         main = s in MAIN
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Linux; Android) Full-scan"})
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Linux; Android) Fullscan"})
             body = urllib.request.urlopen(req, timeout=20).read(600000).decode("utf-8", "replace")
         except Exception: return []
         out = []
@@ -595,7 +595,7 @@ widget "full-scan" {
   when briefOn && briefAt == 0 && now != null { briefAt = (parseTime("00:00", "HH:mm") + (briefHour) * 3600 + (parseTime("00:00", "HH:mm") + (briefHour) * 3600 <= now ? 86400 : 0)) }
   at briefAt {
     if briefOn {
-      notify("☀ Your Full-scan brief", "${nCrit} critical · ${nHigh} high · ${nElev} elevated in 24h. ${len(briefItems) > 0 ? "Top: " + briefItems[0].title : "A quiet day so far."}")
+      notify("☀ Your Fullscan brief", "${nCrit} critical · ${nHigh} high · ${nElev} elevated in 24h. ${len(briefItems) > 0 ? "Top: " + briefItems[0].title : "A quiet day so far."}")
     }
     briefAt = 0
   }
@@ -735,7 +735,7 @@ widget "full-scan" {
     Row {
       gap: 6; align: center
       Text { text: "●"; fontSize: 11; color: nCrit > 0 ? gaRed : gaTeal }
-      Text { text: "FULL-SCAN"; fontSize: 13; bold: true; letterSpacing: 3; color: gaFg }
+      Text { text: "FULLSCAN"; fontSize: 13; bold: true; letterSpacing: 3; color: gaFg }
       Spacer { weight: 1 }
       Pill { label: "LIVE"; tint: gaRed; solid: true }
       Text { text: fmtTime(now, "HH:mm"); fontSize: 11; color: gaDim }
@@ -777,7 +777,7 @@ widget "full-scan" {
 
   // ── the full screen ────────────────────────────────────────────────────────
   screen {
-    title: "Full-scan"
+    title: "Fullscan"
     Column {
       padding: [12, 4, 12, 12]; gap: 10; fill: true; background: gaBg
       Row {
